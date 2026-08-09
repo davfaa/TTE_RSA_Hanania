@@ -1,0 +1,23 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: rh_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - rh_mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: rh_backend
+    env_file: ./backend/.env
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+    ports:
+      - "8001:8001"
+    depends_on:
+      - mongodb
+    command: uvicorn server:app --host 0.0.0.0 --port 8001
+
+volumes:
+  rh_mongo_data:
