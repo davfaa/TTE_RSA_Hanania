@@ -158,8 +158,20 @@ async def seed():
 
     # Demo documents
     if await db.documents.count_documents({}) == 0:
+        from core.crypto_util import generate_keypair, sign_hash, canonical_hash
         sari = await db.users.find_one({"email": "sari@rumahhanania.id"})
         creator_id = str(sari["_id"]) if sari else None
+
+        # ensure a signing keypair for the demo signer
+        keyrec = await db.signature_keys.find_one({"user_id": creator_id, "active": True})
+        if not keyrec:
+            enc_priv, pub = generate_keypair()
+            key_id = f"RH-KEY-{(creator_id or '000000')[-6:]}-DEMO"
+            keyrec = {"user_id": creator_id, "user_name": "dr. Sari Handayani", "key_id": key_id,
+                      "public_key_pem": pub, "private_key_enc": enc_priv, "algorithm": "RSA-2048",
+                      "hash_algorithm": "SHA-256", "active": True, "created_at": now_iso()}
+            await db.signature_keys.insert_one(keyrec)
+
         demo = [
             ("SK/0018/RH/VIII/2026", "Penetapan Jadwal Dokter", "Surat Keputusan", "MENUNGGU_TTD"),
             ("ST/0012/RH/VIII/2026", "Tugas Pelayanan Poli Umum", "Surat Tugas", "MENUNGGU_TTD"),
@@ -169,15 +181,28 @@ async def seed():
         ]
         now = datetime.now(timezone.utc)
         for i, (num, title, dtype, status) in enumerate(demo):
-            v = {"version": 1, "content_rendered": f"Isi dokumen {title}.", "fields": {},
-                 "status": status, "signature_status": "signed" if status in ("DITANDATANGANI", "FINAL") else "none",
+            signed = status in ("DITANDATANGANI", "FINAL")
+            content = f"Isi dokumen {title} yang diterbitkan oleh Klinik Pratama Rumah Hanania."
+            v = {"version": 1, "content_rendered": content, "fields": {},
+                 "status": status, "signature_status": "signed" if signed else "none",
                  "change_description": "Dokumen dibuat", "created_by": creator_id,
                  "created_by_name": "dr. Sari Handayani", "created_at": (now - timedelta(days=i)).isoformat()}
-            await db.documents.insert_one({
+            doc = {
                 "document_number": num, "title": title, "type": dtype, "subject": title, "description": "",
                 "date": (now - timedelta(days=i)).isoformat(), "status": status, "current_version": 1,
                 "fields": {}, "creator_id": creator_id, "creator_name": "dr. Sari Handayani",
                 "signers": [], "signatures": [], "attachments": [], "approvals": [], "versions": [v],
                 "archived": False, "created_at": (now - timedelta(days=i)).isoformat(),
                 "updated_at": (now - timedelta(days=i)).isoformat(), "created_by": creator_id,
-            })
+            }
+            res = await db.documents.insert_one(doc)
+            if signed:
+                payload = {"document_id": str(res.inserted_id), "number": num, "title": title,
+                           "type": dtype, "version": 1, "content": content, "fields": {}}
+                digest = canonical_hash(payload)
+                sig = {"signer_id": creator_id, "signer_name": "dr. Sari Handayani", "position": "Kepala Klinik",
+                       "document_version": 1, "algorithm": "RSA-2048", "hash_algorithm": "SHA-256",
+                       "hash": digest, "signature": sign_hash(keyrec["private_key_enc"], digest),
+                       "public_key_id": keyrec["key_id"], "timestamp": (now - timedelta(days=i)).isoformat(),
+                       "valid": True}
+                await db.documents.update_one({"_id": res.inserted_id}, {"$push": {"signatures": sig}})
