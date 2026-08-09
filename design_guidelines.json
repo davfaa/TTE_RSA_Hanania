@@ -1,0 +1,159 @@
+{
+  "theme": "light",
+  "typography": {
+    "headings": {
+      "fontFamily": "Plus Jakarta Sans, sans-serif",
+      "weights": ["600", "700", "800"],
+      "usage": "Use for all structural headings (H1-H6), card titles, and primary emphasis.",
+      "styles": {
+        "h1": "text-3xl sm:text-4xl font-bold tracking-tight text-[#0F1F3D]",
+        "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F1F3D]",
+        "h3": "text-xl sm:text-2xl font-semibold tracking-tight text-[#0F1F3D]",
+        "card_title": "text-lg font-semibold tracking-tight text-[#0F1F3D]"
+      }
+    },
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Use for paragraphs, data tables, forms, and general UI text.",
+      "styles": {
+        "base": "text-base text-[#475569] leading-relaxed",
+        "small": "text-sm text-[#64748B]",
+        "caption": "text-xs text-[#CBD5E1] tracking-wide uppercase"
+      }
+    }
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#2563EB",
+      "hover": "#1D4ED8",
+      "light": "#EFF6FF",
+      "description": "Primary actions, active states, key highlights."
+    },
+    "accent": {
+      "DEFAULT": "#8B5FBF",
+      "hover": "#704B99",
+      "light": "#F5F3F9",
+      "description": "Special actions, clinic branding touch (lilac)."
+    },
+    "navy": {
+      "DEFAULT": "#0F1F3D",
+      "hover": "#172E5A",
+      "description": "Sidebar background, primary text, high-contrast structural elements."
+    },
+    "status": {
+      "success": "#16A34A",
+      "success_bg": "#F0FDF4",
+      "warning": "#F59E0B",
+      "warning_bg": "#FFFBEB",
+      "danger": "#DC2626",
+      "danger_bg": "#FEF2F2",
+      "info": "#3B82F6",
+      "info_bg": "#EFF6FF",
+      "draft": "#64748B",
+      "draft_bg": "#F1F5F9"
+    },
+    "neutral": {
+      "900": "#172033",
+      "700": "#475569",
+      "500": "#64748B",
+      "300": "#CBD5E1",
+      "200": "#E2E8F0",
+      "100": "#F1F5F9",
+      "50": "#F8FAFC",
+      "white": "#FFFFFF",
+      "background": "#F1F5F9",
+      "surface": "#FFFFFF"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "card": "shadow-[0_2px_8px_-2px_rgba(15,31,61,0.08),0_4px_16px_-4px_rgba(15,31,61,0.04)]",
+      "dropdown": "shadow-[0_4px_24px_-4px_rgba(15,31,61,0.12)]",
+      "floating": "shadow-[0_8px_32px_-8px_rgba(15,31,61,0.16)]"
+    },
+    "borders": {
+      "default": "border border-[#E2E8F0]",
+      "focus": "ring-2 ring-[#2563EB]/20 border-[#2563EB]"
+    },
+    "radius": {
+      "button": "rounded-md",
+      "card": "rounded-xl",
+      "input": "rounded-md",
+      "badge": "rounded-full"
+    },
+    "surfaces": "Flat Solid Surfaces only. NO Glassmorphism. NO Gradients for backgrounds (flat colors only). Keep interfaces clinical, structured, and extremely readable."
+  },
+  "grids_and_layouts": {
+    "desktop": {
+      "structure": "Sidebar (w-64 or w-72) + Topbar (h-16) + Main Content Area.",
+      "sidebar": "Dark Navy background (#0F1F3D). White text. Active item: bg-white/10 + left border Primary (#2563EB).",
+      "topbar": "White background (#FFFFFF), bottom border (#E2E8F0), sticky top z-50.",
+      "main_content": "Light Gray-Blue background (#F1F5F9). Padding: p-6 lg:p-8."
+    },
+    "mobile": {
+      "structure": "Mobile App Bar (h-14) + Hamburger Drawer + Bottom Navigation + Stacked Cards.",
+      "app_bar": "White background, sticky top z-50, bottom border.",
+      "bottom_nav": "White background, fixed bottom z-50, safe-area-padding, shadow-[0_-4px_16px_rgba(0,0,0,0.05)].",
+      "main_content": "Padding: p-4 pb-20 (to account for bottom nav)."
+    },
+    "bento_dashboard": {
+      "description": "High Density Grid for Analytics",
+      "grid": "grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6",
+      "stat_cards": "col-span-1. Solid white surface, subtle border, card shadow.",
+      "chart": "col-span-1 md:col-span-2 lg:col-span-4 xl:col-span-5. Line chart for 'Ringkasan Dokumen' with 7H/14H/30H toggle."
+    }
+  },
+  "component_instructions": {
+    "buttons": "Solid primary (#2563EB) for main actions. Outline or Ghost for secondary. NO gradients. Mildly rounded (rounded-md). Always have hover states (e.g., hover:bg-[#1D4ED8]).",
+    "cards": "White background (#FFFFFF), border (#E2E8F0), soft shadow. Padding p-5 or p-6. Avoid deep stacking of cards.",
+    "tables": "Clean, clinical data tables. Header bg (#F8FAFC), text-sm font-semibold text-[#475569]. Subtle bottom borders (#E2E8F0). Left aligned text. Interactive rows on hover: bg-[#F8FAFC].",
+    "inputs": "White bg, gray border (#E2E8F0), blue focus ring. Use Shadcn customized. Text should be #0F1F3D.",
+    "badges": "Status badges must use appropriate colors: DRAFT (Gray bg/Text), MENUNGGU_REVIEW (Warning bg/Text), MENUNGGU_TTD (Info bg/Text), DITANDATANGANI (Success bg/Text), DITOLAK (Danger bg/Text), DIREVISI (Accent lilac bg/Text), DIARSIPKAN (Navy bg/White Text), FINAL (Success bg/Text). Rounded full."
+  },
+  "motion": {
+    "transitions": "Use specific transitions. e.g., 'transition-colors duration-200' for buttons, 'transition-transform' for icons. Avoid 'transition-all'.",
+    "hover_states": "Slight lift (-translate-y-0.5) and shadow increase on clickable cards.",
+    "modals": "Fade in + slight scale up (95% -> 100%) for dialogs. Drawer slides from left on mobile."
+  },
+  "accessibility": {
+    "contrast": "Text must meet WCAG AA against background. Navy (#0F1F3D) on White is excellent. White on Navy is excellent.",
+    "focus": "Visible focus rings on all interactive elements. Never remove outline without fallback.",
+    "testing": "MUST include data-testid on all interactive elements (buttons, inputs, links, tabs) for automated testing."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1678940805259-e2be79fa33e4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjBzaWduaW5nJTIwZG9jdW1lbnR8ZW58MHx8fHwxNzg2MjYzMjQ2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Doctor signing document - suitable for Login page background or hero section if needed",
+        "category": "backgrounds"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "instruction": "Use lucide-react for all interface icons. Stroke width 1.5 or 2 based on size. Avoid mixed libraries."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Primary is #2563EB, Sidebar is #0F1F3D.",
+    "Use Plus Jakarta Sans for headings and Inter for body text.",
+    "Do NOT use glassmorphism. Use flat solid colors for surfaces with subtle borders and shadows.",
+    "Dashboard layout MUST HAVE: Left Dark-Navy sidebar, Topbar, Workspace with 5 stat cards (Total Dokumen, Menunggu TTD, Ditandatangani, Revisi, Arsip).",
+    "Ensure responsive design: Desktop has Sidebar + Topbar, Mobile uses Hamburger menu + Bottom navigation (Home, Dokumen, Buat, Approval, Profil).",
+    "Status badges must map correctly to the document states specified.",
+    "Use Shadcn UI for complex interactive components, heavily customized to look clinical and professional.",
+    "Do not center align app container text. Left-align text for readability.",
+    "Include data-testid on all interactive elements.",
+    "The clinic logo is a house outline with a purple heart (#8B5FBF) and 'Rumah HANANIA' wordmark. Implement this using SVG paths directly in the sidebar/topbar."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Make creative, distinctive frontends that surprise and delight within the clinical constraint.",
+    "Create depth through layered design elements with z-index hierarchy, but keep surfaces solid per health app rules.",
+    "You MUST NOT apply universal transition (e.g., transition: all). Apply targeted transitions.",
+    "You MUST NOT center align the app container (.App { text-align: center; }).",
+    "Use modern button styles with interaction animations.",
+    "Every interaction needs micro-animations - hover states, targeted transitions.",
+    "Use 2-3x more spacing than feels comfortable. Clinical UIs need breathing room to avoid looking cluttered.",
+    "Never use AI assistant Emoji characters for icons. Use lucide-react."
+  ]
+}
